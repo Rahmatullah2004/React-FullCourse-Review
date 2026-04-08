@@ -1,56 +1,27 @@
-import { useState } from "react";
-import Course from "./components/Course";
+import Axios from "axios";
+import { useEffect, useState } from "react";
 
 function App() {
-  const [courses, setCourses] = useState([]);
-  const [inputText, setInputText] = useState("");
+  const [data, setData] = useState("");
 
-  const add = () => {
-    setCourses([
-      ...courses,
-      {
-        id: courses.length === 0 ? 1 : courses.length + 1,
-        name: inputText,
-        completed: false,
-      },
-    ]);
-    setInputText("");
-  };
+  useEffect(() => {
+    fetchData();
+  }, []);
 
-  const changeColor = (id) => {
-    const newCourses = courses.map((c) => {
-      if (c.id === id) return { ...c, completed: !c.completed };
-      else return c;
+  // fetch('url').then((res)=> res.json()).then((data)=>{
+  //   console.log(data);
+  // })
+  const fetchData = () => {
+    Axios.get("https://catfact.ninja/fact").then((res) => {
+      setData(res.data.fact);
     });
-    setCourses(newCourses);
-  };
-
-  const deleteCourse = (id) => {
-    const newCourses = courses.filter((c) => c.id !== id);
-    setCourses(newCourses);
   };
   return (
     <div className="text-center">
-      <input
-        type="text"
-        className="border"
-        value={inputText}
-        onChange={(e) => setInputText(e.target.value)}
-      />
-      <button onClick={add}>add</button>
-      <br />
-      <br />
-      {courses.map((c, index) => {
-        return (
-          <h1 key={index}>
-            <Course
-              course={c}
-              changeColor={() => changeColor(c.id)}
-              deleteCourse={() => deleteCourse(c.id)}
-            />
-          </h1>
-        );
-      })}
+      <button className="border px-2 py-1" onClick={fetchData}>
+        Fetch API
+      </button>
+      <h1 className="text-2xl text-blue-600">{data}</h1>
     </div>
   );
 }
