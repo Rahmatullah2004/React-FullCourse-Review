@@ -24,7 +24,7 @@ export const router = createBrowserRouter([
       },
       {
         element: <Profile />,
-        path: "/profile",
+        path: "/profile/:name?",
       },
     ],
   },
