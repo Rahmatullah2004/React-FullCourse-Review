@@ -1,11 +1,7 @@
-import MainLayout from "./pages/MainLayout";
+import MainLayout from "./components/MainLayout";
 
 function App() {
-  return (
-    <>
-      <MainLayout />
-    </>
-  );
+  return null;
 }
 
 export default App;
