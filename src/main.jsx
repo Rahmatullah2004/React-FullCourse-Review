@@ -4,12 +4,12 @@ import "./index.css";
 import App from "./App.jsx";
 import { RouterProvider } from "react-router-dom";
 import { router } from "./router/router.jsx";
-import ProfileProvider from "./context/ProfileProvider.jsx";
+import AppProvider from "../AppProvider.jsx";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <ProfileProvider>
+    <AppProvider>
       <RouterProvider router={router} />
-    </ProfileProvider>
+    </AppProvider>
   </StrictMode>,
 );

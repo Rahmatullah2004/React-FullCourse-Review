@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 
 const Nav = () => {
   return (
-    <div>
+    <div className="text-center">
       <button className="bg-amber-100 mx-8">
         <Link to="/">Home</Link>
       </button>
