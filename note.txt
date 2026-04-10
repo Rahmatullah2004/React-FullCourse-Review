@@ -1,0 +1,1 @@
+the difference between react context and react hook is that in context we share the global values and if we change it in one place it will change in everywhere but in hook we share logic it mean that we share for example methods that act difrently and seprately in everywhere.
