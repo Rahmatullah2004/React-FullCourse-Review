@@ -16,6 +16,9 @@ const Nav = () => {
       <button className="bg-amber-100 mx-8">
         <Link to="/profile">Profile</Link>
       </button>
+      <button className="bg-amber-100 mx-8">
+        <Link to="/form">Form</Link>
+      </button>
     </div>
   );
 };

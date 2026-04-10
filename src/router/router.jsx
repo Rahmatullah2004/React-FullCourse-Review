@@ -4,6 +4,7 @@ import About from "../pages/About";
 import Contact from "../pages/Contact";
 import Profile from "../pages/Profile";
 import MainLayout from "../components/MainLayout";
+import FormSubmit from "../components/FormSubmit";
 
 export const router = createBrowserRouter([
   {
@@ -25,6 +26,10 @@ export const router = createBrowserRouter([
       {
         element: <Profile />,
         path: "/profile/:name?",
+      },
+      {
+        element: <FormSubmit />,
+        path: "/form",
       },
     ],
   },
