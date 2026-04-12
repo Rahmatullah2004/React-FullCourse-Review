@@ -1,5 +1,6 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
+import Login from "../components/Login";
 
 const About = () => {
   const navigate = useNavigate();
@@ -9,6 +10,9 @@ const About = () => {
       <button className="border" onClick={() => navigate("/")}>
         go back to home
       </button>
+      <br />
+      <br />
+      <Login />
     </div>
   );
 };

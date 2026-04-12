@@ -1,6 +1,8 @@
 import React from "react";
 import ProfileProvider from "./src/context/ProfileProvider";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { store } from "./src/store";
+import { Provider } from "react-redux";
 
 const AppProvider = ({ children }) => {
   const client = new QueryClient({
@@ -9,9 +11,11 @@ const AppProvider = ({ children }) => {
     },
   });
   return (
-    <QueryClientProvider client={client}>
-      <ProfileProvider>{children}</ProfileProvider>
-    </QueryClientProvider>
+    <Provider store={store}>
+      <QueryClientProvider client={client}>
+        <ProfileProvider>{children}</ProfileProvider>
+      </QueryClientProvider>
+    </Provider>
   );
 };
 
